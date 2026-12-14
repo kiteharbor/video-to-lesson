@@ -1,0 +1,8 @@
+# Settings of vl for this library. A computer's own paths and phone go in vl.local.toml beside it,
+# which git ignores; an environment variable overrides both (README, "Settings").
+#
+#   repository  the repository's web address, for the lesson links in INDEX.md and lessons.json
+#   ytdlp       the yt-dlp program (default: yt-dlp on PATH)
+#   adb         the adb program (default: adb on PATH, or in ANDROID_HOME/platform-tools)
+#   phone       the phone's serial, from `adb devices -l` (needed when more than one is connected)
+repository = ""

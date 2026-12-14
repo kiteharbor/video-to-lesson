@@ -1,0 +1,24 @@
+[
+  {
+    "number": 1,
+    "title": "Godot's seven kinds of layers: what each one really does",
+    "summary": "Layer is what an object is, mask is what it looks for: the same pair runs through Godot's physics, render, navigation and avoidance layers, and one line with an XOR keeps the moonlight out of one room",
+    "tags": [
+      "godot",
+      "physics",
+      "collision",
+      "rendering",
+      "lighting",
+      "navigation",
+      "avoidance",
+      "bitmask"
+    ],
+    "path": "lessons/0001-godot-seven-kinds-of-layers/lesson.md",
+    "url": "",
+    "source_url": "https://www.youtube.com/watch?v=0-V2s3Kt92Q",
+    "original_url": "",
+    "author": "Kite Harbor Games",
+    "language": "en",
+    "added": "2026-12-14"
+  }
+]

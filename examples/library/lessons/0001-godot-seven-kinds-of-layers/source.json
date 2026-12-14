@@ -1,0 +1,20 @@
+{
+  "kind": "url",
+  "url": "https://www.youtube.com/watch?v=0-V2s3Kt92Q",
+  "site": "Youtube",
+  "id": "0-V2s3Kt92Q",
+  "title": "Godot's 7 kinds of layers: what each one really does",
+  "author": "Kite Harbor",
+  "author_url": "https://www.youtube.com/@KiteHarborGames",
+  "published": "2026-12-14",
+  "description": "Godot has seven kinds of layers. Layer is what I am, mask is what I look for; render, navigation and avoidance work the same way. Plus the one-line trick that keeps the moonlight out of a room in our opening film. Wispkeeper beta: Discord link in profile. #godotengine #gamedev\n\nKite Harbor Games: an independent mobile game studio.\nJoin the Wispkeeper test on Discord: https://discord.gg/rGzV62bWPu\nhttps://kiteharborgames.com",
+  "duration": 108.61,
+  "width": 1080,
+  "height": 1920,
+  "whisper": {
+    "model": "large-v3",
+    "device": "cuda",
+    "language": "en",
+    "language_probability": 1.0
+  }
+}

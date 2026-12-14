@@ -1,0 +1,55 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  # By hand, for the first run once a copy turns public.
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  check:
+    name: Lint, tests and the example library
+    # The public copy runs this on GitHub's free minutes. A private copy runs the same commands on
+    # its own computer before a push, so its minutes are not spent here.
+    if: ${{ !github.event.repository.private }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      # The tests need ffmpeg, NumPy and Pillow; Whisper is not run (the test video has no sound).
+      - name: Install
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+          python -m pip install --quiet ruff==0.16.9 numpy==2.5.5 pillow==13.0.0
+
+      - name: Lint
+        run: ruff check .
+
+      - name: Tests
+        run: python -m unittest discover -s tests -v
+
+      - name: The example library's index is current
+        run: |
+          python vl.py --library examples/library index
+          git diff --exit-code -- examples/library
+
+      - name: No long dashes
+        run: |
+          # The two dashes as UTF-8 bytes, so this line does not match itself.
+          if git grep -n -I -e $'\xe2\x80\x94' -e $'\xe2\x80\x93' -- .; then
+            echo "::error::Use a comma, a colon, brackets or two sentences instead of a long dash."
+            exit 1
+          fi
